@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตู้ไปรษณีย์กำลังใจ | หน้าหลัก</title>
+    <meta name="description" content="โครงงานคุณธรรมเพื่อศึกษาระดับความเครียดและความต้องการกำลังใจของนักเรียน">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="กำลังใจ">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📮</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Srisakdi:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="app">
+        <section class="view active">
+            <div class="header">
+                <h1><span class="emoji">📮</span> ตู้ไปรษณีย์กำลังใจ</h1>
+                <p>พื้นที่ปลอดภัยสำหรับระบายความรู้สึก</p>
+            </div>
+
+            <div class="privacy-notice">
+                <h3>🔒 นโยบายความเป็นส่วนตัว</h3>
+                <ul>
+                    <li>ไม่บันทึกชื่อจริง ห้อง หรือเลขที่</li>
+                    <li>ไม่เก็บข้อมูล IP หรือบัญชีผู้ใช้</li>
+                    <li>อีเมลใช้เพื่อส่งกำลังใจตอบกลับเท่านั้น (ไม่บังคับ)</li>
+                    <li>ข้อมูลถูกเก็บเป็นสถิติภาพรวมสำหรับโครงงาน</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 0.9rem; color: var(--text-body); line-height: 1.7;">
+                    โครงงานนี้มีวัตถุประสงค์เพื่อ<strong>ศึกษาระดับความเครียดและความต้องการกำลังใจของนักเรียน</strong>
+                    โดยใช้ช่องทางการสื่อสารที่ไม่เปิดเผยตัวตน
+                </p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+                    พวกเราไม่ใช่นักจิตวิทยา แต่พร้อม<strong>รับฟัง ให้กำลังใจ</strong> และสะท้อนมุมมองเชิงบวก 💚
+                </p>
+            </div>
+
+            <div class="nav-grid">
+                <a href="write.html" class="nav-card">
+                    <div class="icon">✉️</div>
+                    <div class="title">เขียนจดหมาย</div>
+                    <div class="desc">ระบายความรู้สึก</div>
+                </a>
+                <a href="check.html" class="nav-card">
+                    <div class="icon">💌</div>
+                    <div class="title">ตรวจสอบคำตอบ</div>
+                    <div class="desc">ดูข้อความตอบกลับ</div>
+                </a>
+                <a href="public.html" class="nav-card">
+                    <div class="icon">🌟</div>
+                    <div class="title">กำลังใจสาธารณะ</div>
+                    <div class="desc">อ่านข้อความดีๆ</div>
+                </a>
+                <a href="admin.html" class="nav-card">
+                    <div class="icon">🔐</div>
+                    <div class="title">ผู้ดูแลระบบ</div>
+                    <div class="desc">สำหรับทีมงาน</div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('SW registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อความกำลังใจ | ตู้ไปรษณีย์กำลังใจ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Srisakdi:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="app">
+        <section class="view active">
+            <div class="header">
+                <h1><span class="emoji">🌟</span> ข้อความกำลังใจ</h1>
+                <p>รวมคำพูดดีๆ เพื่อเป็นกำลังใจให้ทุกคน</p>
+            </div>
+
+            <div id="public-messages">
+                <!-- Will be populated by JS -->
+            </div>
+
+            <a href="index.html" class="btn-text mt-2 text-center" style="width:100%; display:block;">← กลับหน้าหลัก</a>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEY = 'mailbox_public';
+
+            function getPublicMessages() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) return JSON.parse(stored);
+                // Default messages
+                return [
+                    { id: 1, message: 'ทุกปัญหามีทางออก อย่ายอมแพ้นะ 💚', source: 'team', active: true },
+                    { id: 2, message: 'วันนี้อาจหนัก แต่พรุ่งนี้จะดีขึ้น สู้ๆ!', source: 'team', active: true },
+                    { id: 3, message: 'เราทุกคนมีคุณค่า แม้วันนี้จะไม่เห็น', source: 'team', active: true },
+                    { id: 4, message: 'ความเหนื่อยวันนี้ คือความแข็งแกร่งของวันพรุ่งนี้ 🌱', source: 'team', active: true },
+                    { id: 5, message: 'ไม่ต้องรีบ ค่อยๆ ก้าวไปทีละก้าว เราเชียร์อยู่นะ 💪', source: 'team', active: true }
+                ];
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function renderPublicMessages() {
+                const container = document.getElementById('public-messages');
+                if (!container) return;
+
+                const messages = getPublicMessages().filter(m => m.active);
+
+                if (messages.length === 0) {
+                    container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🌟</div>
+                        <p>ยังไม่มีข้อความกำลังใจ</p>
+                    </div>
+                `;
+                    return;
+                }
+
+                container.innerHTML = messages.map(m => `
+                <div class="public-message">
+                    <p>${escapeHtml(m.message)}</p>
+                    <div class="source">— ${m.source === 'team' ? 'ทีมงานตู้ไปรษณีย์กำลังใจ' : 'คัดจากคำตอบ'}</div>
+                </div>
+            `).join('');
+            }
+
+            renderPublicMessages();
+        });
+    </script>
+</body>
+
+</html>

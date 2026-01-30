@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้ดูแลระบบ | ตู้ไปรษณีย์กำลังใจ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Srisakdi:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional Admin Styles */
+        .admin-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .letters-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .chart-container {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .chart-bar-label {
+            width: 120px;
+            font-size: 0.85rem;
+            color: var(--text-body);
+        }
+
+        .chart-bar-track {
+            flex: 1;
+            height: 24px;
+            background: #E8F5E9;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 30px;
+            transition: width 0.5s ease;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .filter-btn {
+            padding: 6px 14px;
+            border: 2px solid #E0E0E0;
+            border-radius: 50px;
+            background: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-light);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .letter-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--primary);
+        }
+
+        .letter-card.risk-high {
+            border-left-color: var(--danger);
+        }
+
+        .letter-card.risk-medium {
+            border-left-color: var(--warning);
+        }
+
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .letter-nickname {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .letter-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .letter-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+
+        .letter-email {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-message {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-body);
+            padding: 0.75rem;
+            background: #F9FBE7;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .letter-reply-box {
+            background: #E8F5E9;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .letter-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn-reply {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .action-btn-reply:hover {
+            background: var(--primary-dark);
+        }
+
+        .action-btn-delete {
+            background: #FFEBEE;
+            color: var(--danger);
+        }
+
+        .action-btn-delete:hover {
+            background: #FFCDD2;
+        }
+    </style>
+</head>
+
+<body>
+    <main id="app" class="admin-container">
+
+        <!-- Login View -->
+        <section id="view-login" class="view active">
+            <div class="header" style="padding-top: 3rem;">
+                <h1><span class="emoji">🔐</span> เข้าสู่ระบบ</h1>
+                <p>สำหรับทีมงานโครงงานเท่านั้น</p>
+            </div>
+
+            <div class="card" style="max-width: 400px; margin: 0 auto;">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="admin-password">รหัสผ่าน</label>
+                        <input type="password" id="admin-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🔓 เข้าสู่ระบบ</button>
+                </form>
+            </div>
+
+            <a href="index.html" class="btn-text mt-2 text-center" style="width:100%; display:block;">← กลับหน้าหลัก</a>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view">
+            <div class="admin-header">
+                <h2>📊 แดชบอร์ดผู้ดูแล</h2>
+                <div>
+                    <button id="export-btn" class="btn btn-outline" style="padding:8px 16px; margin-right:8px;">📥
+                        Export CSV</button>
+                    <a href="index.html" class="btn btn-outline" style="padding:8px 16px;">🏠 หน้าหลัก</a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="stat-total">0</div>
+                    <div class="label">ข้อความทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="stat-pending">0</div>
+                    <div class="label">รอตอบกลับ</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="number" id="stat-risk-high">0</div>
+                    <div class="label">🔴 ความเสี่ยงสูง</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="number" id="stat-risk-medium">0</div>
+                    <div class="label">🟡 ควรเฝ้าระวัง</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div style="display: grid; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="chart-container" id="chart-category">
+                    <div class="chart-title">📊 หมวดหมู่ปัญหา</div>
+                    <div id="category-bars"></div>
+                </div>
+                <div class="chart-container" id="chart-feeling">
+                    <div class="chart-title">💭 ความรู้สึกที่พบ</div>
+                    <div id="feeling-bars"></div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="letters">📬 จดหมาย</button>
+                <button class="tab-btn" data-tab="public">🌟 ข้อความสาธารณะ</button>
+            </div>
+
+            <!-- Letters Tab -->
+            <div id="tab-letters" class="tab-content active">
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+                    <button class="filter-btn" data-filter="pending">⏳ รอตอบ</button>
+                    <button class="filter-btn" data-filter="high">🔴 เสี่ยงสูง</button>
+                    <button class="filter-btn" data-filter="medium">🟡 เฝ้าระวัง</button>
+                </div>
+                <div id="letters-container" class="letters-grid"></div>
+            </div>
+
+            <!-- Public Messages Tab -->
+            <div id="tab-public" class="tab-content">
+                <button id="add-public-btn" class="btn btn-secondary mb-2">+ เพิ่มข้อความกำลังใจ</button>
+                <div id="public-container"></div>
+            </div>
+        </section>
+
+        <!-- Reply Modal -->
+        <div id="reply-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>✍️ เขียนคำตอบ</h3>
+                    <button class="btn-icon close-modal">×</button>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                    ถึง: <strong id="reply-nickname"></strong>
+                </p>
+                <div class="letter-message" id="reply-original"
+                    style="max-height:150px; overflow-y:auto; margin-bottom:1rem;"></div>
+                <div class="form-group">
+                    <label>ข้อความตอบกลับ</label>
+                    <textarea id="reply-text" placeholder="เขียนกำลังใจให้น้อง..." style="min-height:120px;"></textarea>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                    <button id="send-reply-btn" class="btn btn-primary" style="flex:1;">📨 ส่งคำตอบ</button>
+                    <button class="btn btn-outline close-modal" style="flex:1;">ยกเลิก</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Public Message Modal -->
+        <div id="public-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🌟 เพิ่มข้อความกำลังใจ</h3>
+                    <button class="btn-icon close-modal">×</button>
+                </div>
+                <div class="form-group">
+                    <label>ข้อความ</label>
+                    <textarea id="public-text" placeholder="เขียนข้อความกำลังใจ..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>แหล่งที่มา</label>
+                    <select id="public-source">
+                        <option value="team">ทีมงาน</option>
+                        <option value="selected">คัดจากคำตอบ</option>
+                    </select>
+                </div>
+                <button id="save-public-btn" class="btn btn-primary">💾 บันทึก</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เขียนจดหมาย | ตู้ไปรษณีย์กำลังใจ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Srisakdi:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="app">
+        <!-- Write Letter View -->
+        <section id="view-write" class="view active">
+            <div class="header">
+                <h1><span class="emoji">✉️</span> เขียนจดหมาย</h1>
+                <p>เล่าให้เราฟัง เราพร้อมรับฟัง</p>
+            </div>
+
+            <!-- Risk Warning Banner -->
+            <div id="risk-banner" class="risk-banner">
+                <h4>⚠️ เราเป็นห่วงคุณ</h4>
+                <p>หากคุณกำลังรู้สึกไม่ปลอดภัย กรุณาติดต่อสายด่วนสุขภาพจิต</p>
+                <div class="hotline">📞 1323 (24 ชั่วโมง)</div>
+            </div>
+
+            <form id="letter-form">
+                <div class="form-group">
+                    <label for="nickname">นามปากกา <span style="color:var(--danger);">*</span></label>
+                    <input type="text" id="nickname" placeholder="ตั้งชื่อที่คุณอยากให้เราเรียก" required
+                        maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">อีเมล <span class="optional">(ไม่บังคับ - กรอกถ้าต้องการรับคำตอบ)</span></label>
+                    <input type="email" id="email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">หมวดหมู่ปัญหา <span style="color:var(--danger);">*</span></label>
+                    <select id="category" required>
+                        <option value="">-- เลือกหมวดหมู่ --</option>
+                        <option value="study">📚 การเรียน</option>
+                        <option value="family">👨‍👩‍👧 ครอบครัว</option>
+                        <option value="relationship">💑 ความสัมพันธ์</option>
+                        <option value="future">🎯 ความกดดันจากอนาคต</option>
+                        <option value="other">💭 อื่นๆ</option>
+                    </select>
+                </div>
+
+                <div class="feeling-group">
+                    <label>ความรู้สึกตอนนี้ <span style="color:var(--danger);">*</span></label>
+                    <input type="radio" name="feeling" id="feel-stressed" value="stressed" class="feeling-pill"
+                        required>
+                    <label for="feel-stressed">😰 เครียด</label>
+
+                    <input type="radio" name="feeling" id="feel-tired" value="tired" class="feeling-pill">
+                    <label for="feel-tired">😩 เหนื่อย</label>
+
+                    <input type="radio" name="feeling" id="feel-sad" value="sad" class="feeling-pill">
+                    <label for="feel-sad">😢 ท้อ</label>
+
+                    <input type="radio" name="feeling" id="feel-lonely" value="lonely" class="feeling-pill">
+                    <label for="feel-lonely">🥺 เหงา</label>
+
+                    <input type="radio" name="feeling" id="feel-confused" value="confused" class="feeling-pill">
+                    <label for="feel-confused">😵 สับสน</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">ข้อความ <span style="color:var(--danger);">*</span></label>
+                    <textarea id="message" placeholder="เขียนสิ่งที่อยากระบาย... เราพร้อมรับฟังทุกเรื่องราวของคุณ"
+                        required minlength="10" maxlength="2000"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>💌</span> ส่งจดหมาย
+                </button>
+            </form>
+
+            <a href="index.html" class="btn-text mt-2 text-center" style="width:100%; display:block;">← กลับหน้าหลัก</a>
+        </section>
+
+        <!-- Sending Animation -->
+        <section id="view-sending" class="view">
+            <div class="flex-grow d-flex flex-col" style="justify-content: center; align-items: center;">
+                <div class="spinner"></div>
+                <p class="text-muted">กำลังส่งข้อความของคุณ...</p>
+            </div>
+        </section>
+
+        <!-- Success View -->
+        <section id="view-success" class="view">
+            <div class="flex-grow d-flex flex-col"
+                style="justify-content: center; align-items: center; text-align: center;">
+                <div class="success-icon">✓</div>
+                <h2 style="color: var(--text-dark); margin-bottom: 0.5rem;">ส่งเรียบร้อยแล้ว!</h2>
+                <p class="text-muted mb-2">ขอบคุณที่ไว้วางใจเล่าให้เราฟัง 💚</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    ทีมงานจะอ่านและตอบกลับภายใต้นามปากกาของคุณ<br>
+                    <span id="success-nickname"></span>
+                </p>
+            </div>
+            <a href="index.html" class="btn btn-primary">🏠 กลับหน้าหลัก</a>
+            <a href="write.html" class="btn btn-secondary mt-1">✉️ เขียนอีกครั้ง</a>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="write.js"></script>
+</body>
+
+</html>
